@@ -130,6 +130,7 @@
             text-decoration: none; color: black; font-weight: bold;
             box-shadow: 0 4px 15px var(--shadow);
             transition: 0.3s;
+            object-fit: contain;
         }
         .social-icon:hover { transform: scale(1.2) rotate(10deg); }
 
@@ -454,6 +455,35 @@ details .content {
     background: rgba(255,255,255,0.85);
   }
 }
+.btn-home{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin: 50px auto 0;
+    padding: 14px 28px;
+
+    background: linear-gradient(135deg, var(--accent), #ffd199);
+    color: #000;
+    font-weight: 900;
+    text-decoration: none;
+    border-radius: 999px;
+
+    box-shadow: 0 8px 25px var(--glow);
+    transition: all .25s ease;
+
+    cursor: pointer;
+}
+
+.btn-home:hover{
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 35px var(--glow);
+}
+
+.btn-home:active{
+    transform: scale(.95);
+}
 
     </style>
 
@@ -475,10 +505,8 @@ details .content {
         <img src="—Pngtree—youtube color icon_3547792.png" alt="YT" style="width: 100%; height: auto;">
     </a>
     
-    <a href="https://youtube.com/channelanda" class="social-icon">
+    <a href="https://facebook.com/halamananda" class="social-icon">
         <img src="—Pngtree—facebook logo social media icon_3572492.png" alt= "FB" style="width: 100%; height: auto;">
-    </a>
-        <span style="font-size: 10px;">FB</span>
     </a>
 </div>
 
@@ -534,22 +562,6 @@ details .content {
                         <span class="counter" data-target="29">0</span><span style="font-size: 1.5rem; color: var(--accent); margin-left:-10px;">°C</span>
                     </div>
                     <small id="weather-desc" style="display:block; font-size: 0.7rem; opacity:0.6; margin-top:5px;">Cerah Berawan</small>
-                </div>
-            </div>
-
-            <h2 class="section-title" style="font-size: 1.5rem"; font-weight: bold;>Berita Terkini</h2>
-            <div class="glass-card">
-                <div class="news-grid">
-                    <div class="news-item" onclick="openNews('Kegiatan Ramadhan', 'Persiapan menyambut bulan suci 1447H akan diisi dengan agenda I\'tikaf, Buka Bersama, dan kajian menjelang berbuka setiap harinya.')">
-                        <img src="ramdhan.jpg" alt="Berita 1">
-                        <h4>Kegiatan Ramadhan 1447H</h4>
-                        <p>Persiapan menyambut bulan suci dengan agenda I'tikaf dan Buka Bersama jamaah.</p>
-                    </div>
-                    <div class="news-item" onclick="openNews('Update Pembangunan', 'Alhamdulillah, progres pembangunan tempat wudhu baru di sisi utara telah mencapai 90%. Fasilitas ini akan segera digunakan.')">
-                        <img src="wudhu.jpg" alt="Berita 2">
-                        <h4>Update Pembangunan</h4>
-                        <p>Penyelesaian fasilitas tempat wudhu baru untuk kenyamanan jamaah Gg. 1.</p>
-                    </div>
                 </div>
             </div>
 
@@ -766,6 +778,7 @@ Seluruh sumber dana tersebut dikelola oleh panitia pembangunan secara transparan
                     <li><strong>Kerja Bakti:</strong> Setiap Minggu Legi pembersihan area Gg. 1.</li>
                 </ul>
             </div>
+            <a onclick="showPage('home')" class="btn-home">Kembali Ke Beranda</a>
         </div>
     </div>
 
@@ -787,6 +800,7 @@ Terima kasih atas keikhlasan dan kepedulian Anda.
                 <p style="font-size: 1.8rem; font-weight: 900; color: var(--accent); text-align: center">712 345 6789</p>
                 <p style="text-align: center">A.n Masjid An-Namiroh Firdaus</p>
             </div>
+            <a onclick="showPage('home')" class="btn-home">Kembali Ke Beranda</a>
         </div>
     </div>
 
@@ -914,7 +928,6 @@ Terima kasih atas keikhlasan dan kepedulian Anda.
             document.getElementById('prayer-target').innerHTML = `Menuju <strong>${nextPrayer.name}</strong> • ${nextPrayer.time}`;
         }
 
-        // News Interactivity
         function openNews(title, text) {
             alert(`${title}\n\n${text}`);
         }
@@ -994,7 +1007,6 @@ Terima kasih atas keikhlasan dan kepedulian Anda.
         });
     });
 });
-
     </script>
 </body>
 </html>
